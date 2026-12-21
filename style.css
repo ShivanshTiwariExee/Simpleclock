@@ -1,0 +1,44 @@
+:root {
+  --bg: #14110f;
+  --fg: #f2ebe0;
+  --muted: #9a9086;
+  --accent: #e8b44c;
+}
+body.light {
+  --bg: #f4f0e8;
+  --fg: #1d1a17;
+  --muted: #6b645c;
+  --accent: #b5651d;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Courier New", ui-monospace, monospace;
+  display: grid;
+  place-items: center;
+  transition: background .3s, color .3s;
+}
+.clock { text-align: center; padding: 1rem; }
+.date { margin: 0 0 .5rem; color: var(--muted); font-size: clamp(1rem, 3vw, 1.4rem); }
+.time {
+  font-size: clamp(3rem, 14vw, 9rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+}
+.colon { color: var(--accent); }
+.ampm { font-size: .25em; margin-left: .3em; color: var(--muted); }
+.controls { margin-top: 2rem; display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+button {
+  font: inherit;
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid var(--muted);
+  padding: .5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--accent); color: var(--accent); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
